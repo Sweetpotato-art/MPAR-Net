@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/dmlguq456/SepReformer",
+  "commit": "6dd3d163cc7c1f3a5534f22daf68382a8ea135e9",
+  "license": "Apache-2.0",
+  "files": {
+    "models/SepReformer_Base_WSJ0/modules/network.py": {
+      "sha256": "43807c72aea8d22e4c1438878fd501f47f2355123a76f5de60b8d5f8af027004"
+    },
+    "models/SepReformer_Base_WSJ0/modules/module.py": {
+      "sha256": "850ed3a069f2c5c8830eda077dfbfc1db36a905a577fcaa70937fa5f55771dd7"
+    },
+    "LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "models/SepReformer_Base_WSJ0/configs.yaml": {
+      "sha256": "72ecc53981fd1fab9bd229a835ecd88e19027b5ebb234a530d9d94bf7ca773cf"
+    }
+  },
+  "changes": [
+    "Remove utils.decorators imports",
+    "Remove sys.path mutation and global warning suppression",
+    "No changes to separator or block equations"
+  ]
+}

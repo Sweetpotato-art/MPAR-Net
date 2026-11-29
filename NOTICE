@@ -1,0 +1,19 @@
+MPAR-Net public research implementation
+
+Third-party component:
+  mparnet/vendor/network.py is adapted from dmlguq456/SepReformer.
+  Upstream repository: https://github.com/dmlguq456/SepReformer
+  Pinned revision: 6dd3d163cc7c1f3a5534f22daf68382a8ea135e9
+  Applicable license: Apache License, Version 2.0.
+  The complete license is retained at mparnet/vendor/LICENSE.
+  Upstream source hashes and modifications are recorded in
+  mparnet/vendor/UPSTREAM.json and the file header.
+
+The event-augmentation procedure follows the MAT method
+(https://arxiv.org/abs/2307.14778); the public package implements its
+operators without bundling the baseline model or private experiment scripts.
+
+The repository root does not currently declare a blanket license for
+the authors' original code. No additional dataset or third-party rights
+are granted by publication of this repository. Existing component
+licenses continue to apply to their respective files.

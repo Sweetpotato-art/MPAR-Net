@@ -1,0 +1,44 @@
+{
+  "scale_W": 612.0,
+  "state_threshold_W": 15.0,
+  "sae_block": 1200,
+  "name": "refit_r0",
+  "dataset": "refit",
+  "sample_seconds": 8,
+  "output_length": 864,
+  "targets": [
+    "dishwasher",
+    "fridge_freezer",
+    "microwave",
+    "washing_machine",
+    "desktop",
+    "television"
+  ],
+  "f1_mode": "state",
+  "model": {
+    "window": 864,
+    "width": 64,
+    "heads": 4,
+    "local_kernel": 9,
+    "dropout": 0.1,
+    "ablation": "C0",
+    "appliances": 6
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "gradient_clip_norm": null,
+    "allow_tf32": true,
+    "replacement_batches": 1000
+  },
+  "sa_probabilities": [
+    0.3,
+    0.6,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "background_probability": 0.1
+}

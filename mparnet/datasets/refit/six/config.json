@@ -1,0 +1,30 @@
+{
+  "version": "refit_h18_six_v1",
+  "house": 18,
+  "sample_seconds": 8,
+  "window": 864,
+  "scale_W": 612.0,
+  "state_threshold_W": 15.0,
+  "max_forward_fill_bins": 2,
+  "max_window_issue_fraction": 0.05,
+  "splits": {
+    "train": ["2014-03-08", "2014-11-01"],
+    "validation": ["2014-11-01", "2015-01-01"],
+    "test": ["2015-01-01", "2015-05-24"]
+  },
+  "targets": [
+    {"name": "dishwasher", "column": "Appliance6", "event": [10, 1200, 1200, 21600]},
+    {"name": "fridge_freezer", "column": "Appliance3", "event": [50, 30, 180, 10800]},
+    {"name": "microwave", "column": "Appliance9", "event": [200, 30, 20, 3600]},
+    {"name": "washing_machine", "column": "Appliance5", "event": [20, 600, 600, 21600]},
+    {"name": "desktop", "column": "Appliance7", "event": [20, 60, 60, 21600]},
+    {"name": "television", "column": "Appliance8", "event": [20, 60, 60, 21600]}
+  ],
+  "backgrounds": [
+    {"name": "garage_fridge", "column": "Appliance1", "event": [50, 30, 180, 10800]},
+    {"name": "garage_freezer", "column": "Appliance2", "event": [50, 30, 180, 10800]},
+    {"name": "garage_washer_dryer", "column": "Appliance4", "event": [20, 600, 600, 21600]}
+  ],
+  "sa_probabilities": [0.3, 0.6, 0.3, 0.3, 0.3, 0.3],
+  "background_probability": 0.1
+}

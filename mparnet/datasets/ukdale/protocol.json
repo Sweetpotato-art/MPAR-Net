@@ -1,0 +1,35 @@
+{
+  "version": "UK02_limited_v1",
+  "timezone": "Europe/London",
+  "sample_seconds": 6,
+  "input_length": 464,
+  "output_length": 64,
+  "scale_W": 612.0,
+  "state_threshold_W": 15.0,
+  "short_gap_max_bins": 19,
+  "targets": ["dishwasher", "fridge", "microwave", "kettle", "washing_machine"],
+  "channels": {
+    "1": [6, 12, 13, 10, 5],
+    "2": [13, 14, 15, 8, 12]
+  },
+  "splits": {
+    "train": {"house": 1, "start": "2017-04-23", "end": "2017-04-24"},
+    "validation": {"house": 1, "start": "2017-04-25", "end": "2017-04-26"},
+    "test": {"house": 2, "start": "2013-06-01", "end": "2013-06-15"}
+  },
+  "sa_probabilities": [0.3, 0.6, 0.3, 0.3, 0.3],
+  "pool_thresholds_W": [50, 10, 100, 100, 30],
+  "pool_merge_off_bins": [150, 10, 10, 10, 150],
+  "assumptions": [
+    "House 2 printed April 2017 test dates are impossible for the public release; June 1-14 2013 is an explicit replacement, not an author-confirmed split.",
+    "Bin means from active mains.dat, not apparent channel_1; complete missing runs of at most 19 bins are backward-filled within each split only. Long gaps remain missing.",
+    "Constant readings are retained: a long zero or standby period is not sufficient evidence of a broken meter.",
+    "SA target material and off durations come only from the training day. No REDD pools, validation/test profiles or unidentified extra-device pool are used.",
+    "Five SA probabilities extend the public four-target code; kettle probability 0.3 is an implementation choice.",
+    "Both networks decode the full 464-point input then supervise/evaluate its central 64 points. The public four-target code does not specify the paper's context-cropping implementation.",
+    "Training loss ignores points where the measured target sum exceeds active mains by more than 0.00612 W, identically for both models. Test metrics retain these points and signed residuals.",
+    "House 1 kettle meter metadata also lists food processor and sandwich maker. Labels represent this measured channel; pure kettle identity cannot be guaranteed.",
+    "House 1 washing appliance is the post-September-2015 instance. Same brand across the two houses is not established.",
+    "200 complete epochs, no early stopping, eval-mode validation and lowest mean five-appliance MAE selection follow the current project protocol, not the paper's patience-30 rule."
+  ]
+}
