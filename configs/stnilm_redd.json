@@ -1,0 +1,45 @@
+{
+  "scale_W": 612.0,
+  "state_threshold_W": 15.0,
+  "sae_block": 1200,
+  "name": "stnilm_redd",
+  "dataset": "redd",
+  "sample_seconds": 3,
+  "output_length": 864,
+  "targets": [
+    "dishwasher",
+    "fridge",
+    "microwave",
+    "washer_dryer"
+  ],
+  "f1_mode": "power",
+  "model": {
+    "window": 864,
+    "width": 64,
+    "heads": 4,
+    "local_kernel": 9,
+    "dropout": 0.1,
+    "ablation": "C0",
+    "appliances": 4
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "gradient_clip_norm": null,
+    "allow_tf32": true,
+    "replacement_batches": null,
+    "optimizer": "AdamW",
+    "scheduler": "plateau_raw_mse"
+  },
+  "sa_probabilities": [
+    0.3,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "background_probability": 0.1,
+  "method": "stnilm",
+  "validation_mode": "continuous",
+  "test_mode": "legacy"
+}

@@ -1,0 +1,22 @@
+{
+  "MAT": {
+    "repository": "https://github.com/jxiong22/MATNilm",
+    "revision": "59c0435d0e1f753af1698bbf3fbdecb778951116",
+    "note": "Reference equations plus variable-target adaptation; no license file found in upstream root; no new reuse license granted here."
+  },
+  "EDF_baselines": {
+    "repository": "https://github.com/EDF-Lab/NILMFormer",
+    "revision": "e73a975a42fbebed6f9d7e90d75f7f48ae02fed9",
+    "license": "Apache-2.0",
+    "methods": [
+      "Energformer",
+      "TSILNet",
+      "STNILM",
+      "NILMFormer"
+    ]
+  },
+  "SGN": {
+    "paper": "https://arxiv.org/abs/1811.06692",
+    "note": "Paper-based reimplementation; valid convolution padding is an explicit assumption."
+  }
+}

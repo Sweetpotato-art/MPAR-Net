@@ -30,7 +30,9 @@
     "learning_rate": 0.001,
     "gradient_clip_norm": null,
     "allow_tf32": true,
-    "replacement_batches": 1000
+    "replacement_batches": 1000,
+    "optimizer": "Adam",
+    "scheduler": null
   },
   "sa_probabilities": [
     0.3,
@@ -40,5 +42,8 @@
     0.3,
     0.3
   ],
-  "background_probability": 0.1
+  "background_probability": 0.1,
+  "method": "mparnet",
+  "validation_mode": "continuous",
+  "test_mode": "continuous"
 }

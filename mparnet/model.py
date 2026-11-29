@@ -24,8 +24,7 @@ class ModelConfig:
     def validate(self):
         if not isinstance(self.appliances, int) or self.appliances < 1:
             raise ValueError('A positive appliance count is required')
-        if self.ablation not in ('C0', 'A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'G1', 'G2', 'G3',
-                                 'PA0', 'PA1', 'PA2', 'PA3'):
+        if self.ablation not in ('C0', 'B1', 'B2', 'B3', 'G1', 'G2', 'G3', 'PA0', 'PA1', 'PA2'):
             raise ValueError('Unknown MPAR-Net ablation')
         if self.window < 16 or self.window % 4:
             raise ValueError('Window must be >=16 and divisible by four')
@@ -122,7 +121,6 @@ class Reconstruction(nn.Module):
         self.appliances = cfg.appliances
         self.has_background = True
         self.fusion = nn.Conv1d(2*c+2, c, 1) if has_previous else None
-        self.feedback_power = cfg.ablation != 'A3'
         self.joint_allocation = True
         self.state_heads = nn.ModuleList([nn.Conv1d(c, 1, 1) for _ in range(cfg.appliances)])
         self.state_embedding = nn.Conv1d(1, c, 1)
@@ -143,8 +141,6 @@ class Reconstruction(nn.Module):
             if previous is None:
                 raise ValueError('D1/D0 require previous features, states and power')
             hp, sp, pp = previous
-            if not self.feedback_power:
-                pp = torch.zeros_like(pp)  # Keep fusion dimensions; no P path, not detach(P).
             def up(x):
                 return F.interpolate(x.reshape(b*j, -1, x.shape[-1]), size=t, mode='nearest')
             # Background has no state label. Its state-conditioning scalar is zero.
@@ -192,9 +188,8 @@ class MPARNet(nn.Module):
         # post-construction RNG state stay identical for a given seed.
         self.reference_parameters = sum(p.numel() for p in self.parameters())
         self.standard_ffn_width = None
-        for i, decoder in enumerate(self.decoders):
-            decoder.joint_allocation = not (cfg.ablation in ('A2', 'PA0', 'PA1') or
-                                            (cfg.ablation == 'A1' and i < 2))
+        for decoder in self.decoders:
+            decoder.joint_allocation = cfg.ablation not in ('PA0', 'PA1')
         if cfg.ablation == 'PA0':
             for split in self.splits:
                 split.remove_last_source()
@@ -260,12 +255,11 @@ class MPARNet(nn.Module):
                 'standard_time_blocks_per_scale': 2 if self.cfg.ablation == 'G3' else 0,
                 'split_parameters': 'independent_per_scale', 'decoder_parameters': 'shared_across_sources_within_scale',
                 'state_usage': 'early_feature_conditioning_not_terminal_power_gate',
-                'constraint': ('independent_mains_bounded_shares' if self.cfg.ablation in ('A2', 'PA0', 'PA1') else
-                               'joint_only_at_D0' if self.cfg.ablation == 'A1' else
+                'constraint': ('independent_mains_bounded_shares' if self.cfg.ablation in ('PA0', 'PA1') else
                                ('five_nonnegative_powers_sum_to_measured_mains_at_every_scale'
                                 if self.cfg.appliances == 4 else 'nonnegative_sources_sum_to_mains_at_every_scale')),
                 'joint_allocation_D2_D1_D0': [d.joint_allocation for d in self.decoders],
-                'power_feedback': self.cfg.ablation != 'A3',
+                'power_feedback': True,
                 'temporal_variant': self.cfg.ablation if self.cfg.ablation.startswith('G') else 'GL',
                 'standard_ffn_width': self.standard_ffn_width,
                 'C0_reference_parameters': self.reference_parameters,

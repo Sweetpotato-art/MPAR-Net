@@ -7,9 +7,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = Path(__file__).with_name('six') / 'config.json'
-NAMES = ['dishwasher', 'fridge_freezer', 'microwave', 'washing_machine']
-SIX_NAMES = NAMES + ['desktop', 'television']
-CN = ['洗碗机', '冷藏冷冻组合', '微波炉', '洗衣机']
+SIX_NAMES = ['dishwasher', 'fridge_freezer', 'microwave', 'washing_machine', 'desktop', 'television']
 
 
 def write_json(path, obj):
@@ -37,7 +35,9 @@ def config(path=DEFAULT_CONFIG):
         validate_protocol(c)
         expected = [d['name'] for d in c['targets']]
     else:
-        expected = SIX_NAMES if c['version'] == 'refit_h18_six_v1' else NAMES
+        if c['version'] != 'refit_h18_six_v1':
+            raise ValueError('Only the six-target table-II protocol is supported.')
+        expected = SIX_NAMES
     if c['window'] < 2 or [x['name'] for x in c['targets']] != expected:
         raise ValueError('Invalid window or task order')
     specs = c['targets'] + c['backgrounds']

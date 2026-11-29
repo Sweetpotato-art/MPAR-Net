@@ -11,9 +11,21 @@ Third-party component:
 
 The event-augmentation procedure follows the MAT method
 (https://arxiv.org/abs/2307.14778); the public package implements its
-operators without bundling the baseline model or private experiment scripts.
+operators; the table-I MAT reference model and its variable-target adaptation
+are included under mparnet/baselines with upstream attribution.
 
 The repository root does not currently declare a blanket license for
 the authors' original code. No additional dataset or third-party rights
 are granted by publication of this repository. Existing component
 licenses continue to apply to their respective files.
+
+Additional third-party components:
+  Energformer, TSILNet, STNILM and NILMFormer code is adapted from
+  https://github.com/EDF-Lab/NILMFormer at revision
+  e73a975a42fbebed6f9d7e90d75f7f48ae02fed9.
+  Copyright 2025 EDF. The applicable Apache-2.0 notices are retained in
+  mparnet/baselines/comparison/vendor/LICENSE and
+  mparnet/baselines/nilmformer/vendor/LICENSE.
+  MAT reference source: https://github.com/jxiong22/MATNilm.
+  SGN is a paper-based implementation (https://arxiv.org/abs/1811.06692).
+  Exact adaptation boundaries are recorded in mparnet/baselines/SOURCES.json.

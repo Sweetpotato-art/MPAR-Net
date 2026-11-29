@@ -36,12 +36,17 @@ class TrainWindows(Dataset):
         return int(self.ends[-1])
 
     def __getitem__(self, index):
+        part, local, start = self.location(index)
+        record = self.records[part]
+        values = record.power[start:start + self.window] / self.scale
+        return torch.from_numpy(values[:, :1].copy()), torch.from_numpy(values[:, 1:].copy())
+
+    def location(self, index):
         part = int(np.searchsorted(self.ends, index, side='right'))
         local = index - (int(self.ends[part - 1]) if part else 0)
         record = self.records[part]
         start = int(record.starts[local])
-        values = record.power[start:start + self.window] / self.scale
-        return torch.from_numpy(values[:, :1].copy()), torch.from_numpy(values[:, 1:].copy())
+        return part, local, start
 
 
 class Bundle:

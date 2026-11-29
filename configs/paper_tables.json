@@ -1,0 +1,301 @@
+{
+  "jobs": [
+    {
+      "table": "I",
+      "config": "configs/sgn_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/energformer_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/tsilnet_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/stnilm_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/nilmformer_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/mat_redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/redd.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/sgn_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/energformer_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/tsilnet_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/stnilm_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/nilmformer_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/mat_ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "I",
+      "config": "configs/ukdale.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": true,
+      "config": "configs/refit_r0.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": true,
+      "config": "configs/mat_refit_r0.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": false,
+      "config": "configs/refit_r1.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": false,
+      "config": "configs/mat_refit_r1.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": false,
+      "config": "configs/refit_r2.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "II",
+      "also_table_III": false,
+      "config": "configs/mat_refit_r2.json",
+      "ablation": "C0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "PA0",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "PA1",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "PA2",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "B1",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "B2",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "B3",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "G1",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "G2",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "table": "IV",
+      "config": "configs/redd.json",
+      "ablation": "G3",
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "table_IV_C0": "reuse Table I MPAR-Net REDD runs"
+}

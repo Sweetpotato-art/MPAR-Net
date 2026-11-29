@@ -16,10 +16,16 @@ def load_trusted(path):
 
 
 def legacy_pool(source, destination):
-    pools = load_trusted(source / 'REDD_pool.pkl') + load_trusted(source / 'poolx.pkl')
+    targets = load_trusted(source / 'REDD_pool.pkl')
+    extra = load_trusted(source / 'poolx.pkl')
+    pools = targets + extra
     off = load_trusted(source / 'offduration.pkl')
     durations = [[v for house in off for v in house[i]] for i in range(len(off[0]))]
-    durations += [[] for _ in range(len(pools) - len(durations))]
+    # The inherited array has more duration columns than target pools. Preserve
+    # the indices actually consumed by utils.sigGen, without guessing identities.
+    durations = (durations + [[] for _ in extra])[:len(pools)]
+    if len(durations) != len(pools):
+        raise ValueError('Legacy off-duration mapping is shorter than its source pools.')
     values, group_ids, house_ids = [], [], []
     for j, houses in enumerate(pools):
         for h, episodes in enumerate(houses):
@@ -41,6 +47,7 @@ def legacy_pool(source, destination):
     write_json(destination / 'sa_sources.json', {
         'groups': TARGETS + [f'legacy_non_target_{i}' for i in range(len(pools) - 4)],
         'historical_validation_overlap': True,
+        'off_duration_policy': 'Preserve the first len(target+extra pools) groups of the original sigGen mapping.',
         'provenance': 'Imported legacy archive; at least 60 source events overlap the validation interval. '
                       'Actual historical draws were not logged; test-house absence is not established.',
         'source_sha256': {name: sha256(source / name) for name in ('REDD_pool.pkl', 'poolx.pkl', 'offduration.pkl')}})

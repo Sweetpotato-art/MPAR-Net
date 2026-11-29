@@ -13,11 +13,11 @@ main, dish washer, fridge, microwave, washer dryer
 Each segment must have a contiguous 3-second DatetimeIndex, nonnegative finite watts, at least 864 samples and a feasible aggregate-minus-target residual. Conversion preserves float64 measurements and timestamps, and records source hashes. Pickle loading executes Python objects: only use your own trusted archive.
 
 ```text
-python -m mparnet.datasets.redd --source /absolute/trusted/redd --output /absolute/prepared/redd --trust-pickle
-python -m mparnet.train --config configs/redd.json --data-root /absolute/prepared/redd --output-root /absolute/results --weights-root /absolute/checkpoints --device cuda --no-augmentation
+python -m mparnet.datasets.redd --source /absolute/trusted/redd --output /absolute/prepared/redd --trust-pickle --include-legacy-pools
+python -m mparnet.train --config configs/redd.json --data-root /absolute/prepared/redd --output-root /absolute/results --weights-root /absolute/checkpoints --device cuda --allow-legacy-redd-pool
 ```
 
-The second command is a **no-augmentation** experiment, not a claim to reproduce the augmented paper table. REDD measurements can be obtained from the original REDD dataset; this repository does not redistribute the historical processed archive or reconstruct its household identity from timestamps alone.
+The second command explicitly acknowledges the inherited pool provenance for historical table reproduction; it is not a clean independent reassessment. REDD measurements can be obtained from the original REDD dataset; this repository does not redistribute the historical processed archive or reconstruct its household identity from timestamps alone.
 
 ### Legacy augmentation provenance
 

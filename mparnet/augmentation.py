@@ -12,10 +12,10 @@ from torch.utils.data import default_collate
 
 
 class Augment:
-    def __init__(self, root, experiment, seed, *, enabled=True, allow_legacy=False):
+    def __init__(self, root, experiment, seed, *, allow_legacy=False):
         self.root, self.cfg = Path(root), experiment
         self.rng = np.random.RandomState(seed)
-        self.enabled, self.loaded = enabled, False
+        self.loaded = False
         self.allow_legacy = allow_legacy
 
     def load(self):
@@ -26,7 +26,7 @@ class Augment:
             raise ValueError('SA target identities/order differ from the experiment.')
         if sources.get('historical_validation_overlap') and not self.allow_legacy:
             raise ValueError('The REDD legacy pool overlaps validation sources. Use training-only pools, '
-                             'disable augmentation, or explicitly acknowledge it with --allow-legacy-redd-pool.')
+                             'or explicitly acknowledge it with --allow-legacy-redd-pool.')
         with np.load(self.root / 'sa_pool.npz', allow_pickle=False) as z:
             # NPZ indexing decompresses a whole field. Cache once, not per event.
             group_ids, offsets, power = z['pool_id'], z['offsets'], z['power']
@@ -47,7 +47,8 @@ class Augment:
         count = len(self.cfg['targets'])
         if len(self.pools) < count or len(self.off) != len(self.pools):
             raise ValueError('Incomplete SA pools.')
-        self.off[count:] = [np.empty(0, dtype=int) for _ in self.off[count:]]
+        if self.cfg['dataset'] == 'refit':
+            self.off[count:] = [np.empty(0, dtype=int) for _ in self.off[count:]]
         self.loaded = True
 
     def event(self, group, length):
@@ -83,8 +84,6 @@ class Augment:
     def __call__(self, samples):
         x, y = default_collate(samples)
         original_valid = x[..., 0] - y.sum(-1) >= -1e-5
-        if not self.enabled:
-            return x.float(), y.float(), original_valid
         if not self.loaded:
             self.load()
         old_x, old_y = x.clone(), y.clone()
